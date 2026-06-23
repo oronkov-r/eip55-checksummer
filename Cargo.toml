@@ -1,0 +1,17 @@
+[package]
+name = "eip55-checksummer"
+version = "0.1.0"
+edition = "2021"
+authors = ["Evan Harper"]
+license = "MIT"
+description = "Apply EIP-55 checksum casing to Ethereum hex addresses"
+
+[lib]
+name = "eip55"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eip55"
+path = "src/main.rs"
+
+[dependencies]
