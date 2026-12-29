@@ -36,6 +36,14 @@ fn normalises_mixed_case_and_uppercase_prefix() {
 }
 
 #[test]
+fn trims_surrounding_whitespace() {
+    assert_eq!(
+        checksum("  0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359  ").expect("valid address"),
+        "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359"
+    );
+}
+
+#[test]
 fn rejects_a_missing_prefix() {
     let err = checksum("fb6916095ca1df60bb79ce92ce3ea74c37c5d359").unwrap_err();
     assert_eq!(err, AddressError::MissingPrefix);
