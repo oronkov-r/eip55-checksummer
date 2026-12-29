@@ -8,10 +8,14 @@ works, so the hash lives in `src/keccak.rs` and there are no dependencies.
 cargo run -- 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359
 ```
 
-That prints `0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359`. Pass several
-addresses at once, or add `--check` to compare an address with its expected
-casing instead of rewriting it. Bad input comes back as an `AddressError`
-value from `src/error.rs`.
+That prints `0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359`. Several addresses
+can be passed in one call:
 
-`--check` exits with 1 when any address does not match, which makes it usable
-from a shell script. Tests: `cargo test`.
+```sh
+cargo run -- 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed
+```
+
+Add `--check` to compare an address with its expected casing instead of
+rewriting it. Bad input comes back as an `AddressError` value from
+`src/error.rs`. `--check` exits with 1 when any address does not match, which
+makes it usable from a shell script. Tests: `cargo test`.
